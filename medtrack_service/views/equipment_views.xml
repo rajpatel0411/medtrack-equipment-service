@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+     <record id="view_equipment_list" model="ir.ui.view">
+        <field name="name">medtrack.equipment.list</field>
+        <field name="model">medtrack.equipment</field>
+        <field name="arch" type="xml">
+            <list string="Medical Equipment">
+                <field name="name"/>
+                <field name="serial_number"/>
+                <field name="manufacturer"/>
+                <field name="purchase_date"/>
+                <field name="warranty_expiration"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_equipment_form" model="ir.ui.view">
+        <field name="name">medtrack.equipment.form</field>
+        <field name="model">medtrack.equipment</field>
+        <field name="arch" type="xml">
+            <form string="Medical Equipment">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="serial_number"/>
+                        <field name="manufacturer"/>
+                    </group>
+                    <group>
+                        <field name="purchase_date"/>
+                        <field name="warranty_expiration"/>
+                        <field name="status"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_medtrack_equipment" model="ir.actions.act_window">
+        <field name="name">Medical Equipment</field>
+        <field name="res_model">medtrack.equipment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+<menuitem id="menu_medtrack_root" name="MedTrack" sequence="10">
+
+    <menuitem id="menu_medtrack_main" name="Equipment Management" sequence="10">
+
+        <menuitem
+            id="menu_medtrack_equipment"
+            name="Medical Equipment"
+            action="action_medtrack_equipment"
+            sequence="10"
+        />
+
+    </menuitem>
+
+</menuitem>
+</odoo>
