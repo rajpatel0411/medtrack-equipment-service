@@ -7,6 +7,7 @@
     'views/equipment_views.xml',
     'views/customer_views.xml',
     'views/delivery_views.xml',
+    'views/service_request_views.xml'
 ],
     'installable': True,
     'application': True,

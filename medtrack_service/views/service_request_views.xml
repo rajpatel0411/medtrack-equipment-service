@@ -1,0 +1,79 @@
+<odoo>
+
+    <!-- Service Request List View -->
+    <record id="service_request_view_list" model="ir.ui.view">
+        <field name="name">medtrack.service.request.list</field>
+        <field name="model">medtrack.service.request</field>
+        <field name="arch" type="xml">
+            <list string="Service Requests">
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="customer_id"/>
+                <field name="request_date"/>
+                <field name="priority"/>
+                <field name="technician_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Service Request Form View -->
+    <record id="service_request_view_form" model="ir.ui.view">
+        <field name="name">medtrack.service.request.form</field>
+        <field name="model">medtrack.service.request</field>
+        <field name="arch" type="xml">
+            <form string="Service Request">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="equipment_id"/>
+                            <field name="customer_id" readonly="True"/>
+                            <field name="request_date"/>
+                        </group>
+                        <group>
+                            <field name="priority"/>
+                            <field name="technician_id"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Issue">
+                            <field name="issue_description"/>
+                        </page>
+
+                        <page string="Diagnosis">
+                            <field name="diagnosis"/>
+                        </page>
+
+                        <page string="Repair Notes">
+                            <field name="repair_notes"/>
+                        </page>
+
+                        <page string="Resolution">
+                            <field name="resolution"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Service Request Action -->
+    <record id="service_request_action" model="ir.actions.act_window">
+        <field name="name">Service Requests</field>
+        <field name="res_model">medtrack.service.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Service Request Menu -->
+    <menuitem
+        id="service_request_menu"
+        name="Service Requests"
+        parent="menu_medtrack_main"
+        action="service_request_action"
+        sequence="40"
+    />
+
+</odoo>

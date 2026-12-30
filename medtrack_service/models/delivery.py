@@ -1,6 +1,5 @@
 from odoo import models, fields
 
-
 class Delivery(models.Model):
     _name = 'medtrack.delivery'
     _description = 'Equipment Delivery'

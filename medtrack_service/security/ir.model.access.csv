@@ -2,3 +2,4 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_medtrack_equipment_user,access.medtrack.equipment.user,model_medtrack_equipment,base.group_user,1,1,1,1
 access_medtrack_customer_user,access.medtrack.customer.user,model_medtrack_customer,base.group_user,1,1,1,1
 access_medtrack_delivery_user,access.medtrack.delivery.user,model_medtrack_delivery,base.group_user,1,1,1,1
+access_medtrack_service_request_user,access.medtrack.service.request.user,model_medtrack_service_request,base.group_user,1,1,1,1
