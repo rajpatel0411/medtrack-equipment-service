@@ -1,6 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-     <record id="view_equipment_list" model="ir.ui.view">
+    <record id="view_equipment_list" model="ir.ui.view">
         <field name="name">medtrack.equipment.list</field>
         <field name="model">medtrack.equipment</field>
         <field name="arch" type="xml">
@@ -30,6 +29,7 @@
                         <field name="purchase_date"/>
                         <field name="warranty_expiration"/>
                         <field name="status"/>
+                         <field name="customer_id"/>
                     </group>
                 </sheet>
             </form>
@@ -42,18 +42,14 @@
         <field name="view_mode">list,form</field>
     </record>
 
-<menuitem id="menu_medtrack_root" name="MedTrack" sequence="10">
-
-    <menuitem id="menu_medtrack_main" name="Equipment Management" sequence="10">
-
-        <menuitem
-            id="menu_medtrack_equipment"
-            name="Medical Equipment"
-            action="action_medtrack_equipment"
-            sequence="10"
-        />
-
+    <menuitem id="menu_medtrack_root" name="MedTrack" sequence="10">
+        <menuitem id="menu_medtrack_main" name="Equipment Management" sequence="10">
+            <menuitem
+                id="menu_medtrack_equipment"
+                name="Medical Equipment"
+                action="action_medtrack_equipment"
+                sequence="10"
+            />
+        </menuitem>
     </menuitem>
-
-</menuitem>
 </odoo>

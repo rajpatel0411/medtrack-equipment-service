@@ -4,6 +4,7 @@ from odoo import models, fields
 class Equipment(models.Model):
     _name = 'medtrack.equipment'
     _description = 'Medical Equipment'
+
     _unique_serial_number = models.Constraint(
         'UNIQUE(serial_number)',
         'Serial number must be unique!',
@@ -25,4 +26,9 @@ class Equipment(models.Model):
         string='Status',
         default='available',
         required=True,
+    )
+
+    customer_id = fields.Many2one(
+        'medtrack.customer',
+        string='Customer',
     )
